@@ -1,133 +1,64 @@
-# 📱 Projeto React Native com Expo
+# Gestão de Pacientes e Agendamentos — React Native
 
-Este projeto foi desenvolvido utilizando **React Native com Expo**, permitindo rodar o aplicativo **tanto no navegador (Web)** quanto **no celular usando o aplicativo Expo Go**.
+Projeto acadêmico mobile desenvolvido com **React Native, Expo e TypeScript**, com telas organizadas para demonstrar fluxos de pacientes e consultas.
 
----
+## Funcionalidades e telas presentes no código
 
-# ⚙️ Requisitos
+A aplicação está localizada em `imepac-gustavo/` e contém telas e componentes para:
 
-Antes de começar, certifique-se de ter instalado no computador:
+- Login, cadastro e perfil.
+- Dashboard e navegação.
+- Listagem e formulário de pacientes.
+- Agendamento, formulário de agendamento e visualização de consultas.
+- Estado de pacientes organizado em `src/contexts/PacienteContext.tsx`.
 
-* **Node.js** (versão recomendada LTS)
-* **npm** (geralmente já vem com o Node.js)
-* **Expo Go** no celular (Android ou iOS)
+A existência dessas telas no repositório não significa que todos os fluxos tenham backend ou persistência de produção.
 
----
+## Tecnologias identificadas
 
-# 📦 Instalação das Dependências
+- React Native e Expo SDK 54
+- TypeScript e React Navigation
+- AsyncStorage (dependência declarada)
+- React Native Web (dependência declarada)
 
-## 1. Instalação Base
+## Executar localmente
 
-Instala todas as dependências listadas no `package.json`.
-
-```bash
-npm install
-```
-
----
-
-## 2. Dependências de Navegação
-
-Para garantir que o sistema de navegação funcione corretamente:
+O projeto Expo **não está na raiz do repositório**. Entre na pasta da aplicação antes de instalar as dependências:
 
 ```bash
-  npm install @react-navigation/native @react-navigation/native-stack
+git clone https://github.com/gusty22/Projeto-React-Native.git
+cd Projeto-React-Native/imepac-gustavo
+npm ci
+npm start
 ```
 
-Instale também as dependências nativas utilizadas pelo Expo:
+Para execução específica:
 
 ```bash
-  npx expo install react-native-screens react-native-safe-area-context react-native-gesture-handler
-```
-'
-```bash
-  npx expo install @react-native-async-storage/async-storage
-```
----
-
-## 3. Dependências para Web
-
-Como o React Native foi originalmente criado para celular, precisamos instalar adaptadores para que ele funcione no navegador.
-
-```bash
-npx expo install react-native-web react-dom @expo/metro-runtime
+npm run android
+npm run web
 ```
 
----
-
-# 🚀 Rodando o Projeto
-
-## 📱 Rodar no Celular (Rede da Faculdade)
-
-Redes acadêmicas geralmente bloqueiam portas locais, impedindo que o celular encontre o computador na rede.
-Para resolver isso, utilizamos um **túnel seguro pela internet**.
-
-Inicie o projeto com:
+O uso no celular pode exigir o aplicativo Expo Go e configuração de rede adequada. O modo túnel pode ser uma alternativa:
 
 ```bash
 npx expo start --tunnel
 ```
 
-Se aparecer a mensagem para instalar o pacote:
+## Estrutura
 
-```
-@expo/ngrok
-```
-
-Digite:
-
-```
-y
-```
-
-e pressione **Enter**.
-
-### Passos
-
-1. Aguarde o **QR Code** aparecer no terminal.
-2. Abra o aplicativo **Expo Go** no celular.
-3. Escaneie o **QR Code**.
-4. O aplicativo será aberto automaticamente no celular.
-
----
-
-## 💻 Rodar no Navegador (Web)
-
-Com o servidor já rodando (`npx expo start` ou `npx expo start --tunnel`):
-
-1. Observe os atalhos disponíveis no terminal.
-2. Pressione a tecla:
-
-```
-w
+```text
+imepac-gustavo/
+├── App.tsx
+├── package.json
+└── src/
+    ├── components/
+    ├── contexts/PacienteContext.tsx
+    ├── global/
+    ├── pages/
+    └── utils/
 ```
 
-3. O Expo abrirá automaticamente o aplicativo no navegador padrão.
+## Observações
 
----
-
-# 🛠 Tecnologias Utilizadas
-
-* React Native
-* Expo
-* React Navigation
-* JavaScript
-
----
-
-# 📌 Observações
-
-* O projeto foi configurado para funcionar **tanto no celular quanto no navegador**.
-* Caso ocorra algum erro de dependência, execute novamente:
-
-```bash
-npm install
-```
-
----
-# 📂 Como Clonar o Projeto
-
-Para clonar **apenas a branch `sistema-completo`**, use o seguinte comando:
-
-```bash
-  git clone --branch sistema-completo --single-branch https://github.com/gusty22/Projeto-React-Native.git
+Este projeto foi desenvolvido como exercício de desenvolvimento mobile. Não foi realizada validação ponta a ponta nem auditoria de armazenamento e autenticação para uso com dados de saúde reais.
